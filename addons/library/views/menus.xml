@@ -1,0 +1,13 @@
+<odoo>
+    <menuitem id="menu_library_root" name="Library" sequence="10"/>
+    <menuitem id="menu_library_books" name="Books" parent="menu_library_root" action="action_library_book" groups="library.group_librarian"/>
+    <menuitem id="menu_library_students" name="Students" parent="menu_library_root" action="action_library_student" groups="library.group_librarian"/>
+    <menuitem id="menu_library_slips" name="Loan Slips" parent="menu_library_root" action="action_library_slip" groups="library.group_librarian"/>
+    <menuitem id="menu_library_reviews" name="Reviews" parent="menu_library_root" action="action_library_review" groups="library.group_librarian"/>
+
+    <!-- Student menus -->
+    <menuitem id="menu_library_books_student" name="All Books" parent="menu_library_root" action="action_library_book_available" groups="library.group_student" sequence="1"/>
+    <menuitem id="menu_library_slips_student" name="Borrowed Books" parent="menu_library_root" action="action_library_slip_borrowed" groups="library.group_student" sequence="2"/>
+    <menuitem id="menu_library_report_student" name="Reports" parent="menu_library_root" groups="library.group_student" sequence="3"/>
+    <menuitem id="menu_library_report_total_cost" name="Total Cost Summary" parent="menu_library_report_student" action="library.action_student_total_cost_summary" groups="library.group_student" sequence="1"/>
+</odoo>

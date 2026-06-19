@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_book_librarian,library.book.librarian,model_library_book,group_librarian,1,1,1,1
+access_library_student_librarian,library.student.librarian,model_library_student,group_librarian,1,1,1,1
+access_library_slip_librarian,library.slip.librarian,model_library_slip,group_librarian,1,1,1,1
+access_library_review_librarian,library.review.librarian,model_library_review,group_librarian,1,1,1,1
+access_library_book_student,library.book.student,model_library_book,group_student,1,0,0,0
+access_library_review_student,library.review.student,model_library_review,group_student,1,1,1,0
+access_library_slip_student,library.slip.student,model_library_slip,group_student,1,1,1,0
+access_library_student_student,library.student.student,model_library_student,group_student,1,0,0,0
+access_library_book_wizard,library.book.wizard,model_library_book_wizard,,1,1,1,1
+access_library_student_wizard,library.student.wizard,model_library_student_wizard,,1,1,1,1
+access_library_return_book_wizard,library.return.book.wizard,model_library_return_book_wizard,,1,1,1,1
+access_library_slip_wizard,library.slip.wizard,model_library_slip_wizard,,1,1,1,1
+access_library_lost_book_wizard,library.lost.book.wizard,model_library_lost_book_wizard,,1,1,1,1

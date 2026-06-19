@@ -1,0 +1,7 @@
+<odoo>
+    <template id="assets_backend" name="Library Backend Assets" inherit_id="web.assets_backend">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/library/static/src/js/total_cost_report_print.js"/>
+        </xpath>
+    </template>
+</odoo>

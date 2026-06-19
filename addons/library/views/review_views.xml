@@ -1,0 +1,54 @@
+<odoo>
+    <record id="view_library_review_tree" model="ir.ui.view">
+        <field name="name">library.review.tree</field>
+        <field name="model">library.review</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="book_id"/>
+                <field name="student_id"/>
+                <field name="rating"/>
+                <field name="comment"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_library_review_form" model="ir.ui.view">
+        <field name="name">library.review.form</field>
+        <field name="model">library.review</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="book_id"/>
+                            <field name="student_id"/>
+                        </group>
+                        <group>
+                            <field name="rating"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="comment"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_library_review" model="ir.actions.act_window">
+        <field name="name">Reviews</field>
+        <field name="res_model">library.review</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_book_review_summary" model="ir.actions.act_window">
+        <field name="name">Check Book Reviews Summary</field>
+        <field name="res_model">library.review</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('book_id', '=', active_id)]</field>
+        <field name="context">{'default_book_id': active_id}</field>
+        <field name="binding_model_id" ref="model_library_book"/>
+        <field name="binding_type">action</field>
+        <field name="groups_id" eval="[(4, ref('library.group_librarian'))]"/>
+    </record>
+</odoo>

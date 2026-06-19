@@ -1,0 +1,94 @@
+<odoo>
+    <!-- HTML preview report; the preview page's Print button generates the PDF. -->
+    <record id="action_report_total_cost_summary" model="ir.actions.report">
+        <field name="name">Total Cost Summary</field>
+        <field name="model">library.student</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">library.report_total_cost_summary</field>
+        <field name="report_file">library.report_total_cost_summary</field>
+        <field name="print_report_name">'Total Cost Summary'</field>
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <!-- Menu action wrapper: print the PDF for the logged-in student's own record. -->
+    <record id="action_student_total_cost_summary" model="ir.actions.server">
+        <field name="name">Total Cost Summary</field>
+        <field name="model_id" ref="model_library_student"/>
+        <field name="groups_id" eval="[(4, ref('library.group_student'))]"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+student = env['library.student'].search([('user_id', '=', env.uid)], limit=1)
+records = student if student else env['library.student']
+action = env.ref('library.action_report_total_cost_summary').sudo().report_action(records, config=False)
+        ]]></field>
+    </record>
+
+    <!-- QWeb Template -->
+    <template id="report_total_cost_summary">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="text-center mt32 mb32">
+                        <h2>Lost Books - Total Cost Summary</h2>
+                        <h4 t-if="student">
+                            Student: <span t-field="student.name"/>
+                            &#160;|&#160;
+                            ID: <span t-field="student.student_id"/>
+                        </h4>
+                    </div>
+
+                    <div class="row mb32" t-if="student">
+                        <div class="col-6">
+                            <strong>Email:</strong> <span t-field="student.email"/><br/>
+                            <strong>Phone:</strong> <span t-field="student.phone"/><br/>
+                        </div>
+                        <div class="col-6 text-right">
+                            <strong>Report Date:</strong> <span t-esc="report_date"/>
+                        </div>
+                    </div>
+
+                    <t t-if="docs">
+                        <table class="table table-sm o_main_table mt16">
+                            <thead style="background-color:#343a40; color:#fff;">
+                                <tr>
+                                    <th><strong>#</strong></th>
+                                    <th><strong>Book Title</strong></th>
+                                    <th><strong>Author</strong></th>
+                                    <th class="text-right"><strong>Replacement Price</strong></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="docs" t-as="slip">
+                                    <tr>
+                                        <td><t t-esc="slip_index + 1"/></td>
+                                        <td><span t-field="slip.book_name"/></td>
+                                        <td><span t-field="slip.book_author"/></td>
+                                        <td class="text-right">
+                                            <span t-field="slip.book_id.price"
+                                                  t-options='{"widget": "monetary", "display_currency": currency}'/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                            <tfoot>
+                                <tr style="font-weight:bold; border-top:2px solid #343a40;">
+                                    <td colspan="3" class="text-right">Total Amount Owed:</td>
+                                    <td class="text-right">
+                                        <span t-esc="total_sum"
+                                              t-options='{"widget": "monetary", "display_currency": currency}'/>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </t>
+
+                    <t t-else="">
+                        <div class="alert alert-success mt32" role="alert">
+                            <strong>All Clear!</strong> You have no lost books on record.
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

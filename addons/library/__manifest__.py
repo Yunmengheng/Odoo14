@@ -1,0 +1,21 @@
+{
+    'name': 'Library',
+    'version': '1.0',
+    'category': 'Tools',
+    'summary': 'Library Management System',
+    'depends': ['base', 'web'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'views/book_views.xml',
+        'views/student_views.xml',
+        'views/slip_views.xml',
+        'views/review_views.xml',
+        'views/assets.xml',
+        'report/total_cost_report.xml',
+        'views/menus.xml',
+        'wizard/wizard_views.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

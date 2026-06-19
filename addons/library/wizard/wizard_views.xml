@@ -1,0 +1,65 @@
+<odoo>
+    <!-- ==================== RETURN BOOK WIZARD ==================== -->
+    <record id="view_return_book_wizard_form" model="ir.ui.view">
+        <field name="name">library.return.book.wizard.form</field>
+        <field name="model">library.return.book.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Return Book">
+                <sheet>
+                    <field name="slip_id" invisible="1"/>
+                    <div class="alert alert-success" role="alert">
+                        <strong>📚 Return Book</strong> — Please rate the book and share your review before returning.
+                    </div>
+                    <group string="Loan Details">
+                        <field name="book_id" readonly="1"/>
+                        <field name="student_id" readonly="1"/>
+                    </group>
+                    <group string="Your Review">
+                        <field name="rating" widget="radio"/>
+                        <field name="review_text" placeholder="Share your thoughts about this book..." nolabel="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_return" type="object" string="Confirm Return" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ==================== LOST BOOK WIZARD ==================== -->
+    <record id="view_lost_book_wizard_form" model="ir.ui.view">
+        <field name="name">library.lost.book.wizard.form</field>
+        <field name="model">library.lost.book.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Report Book as Lost">
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="slip_id" invisible="1"/>
+                    <div class="alert alert-danger" role="alert">
+                        <strong>⚠️ Warning — Reporting a Lost Book</strong><br/>
+                        By confirming, you acknowledge that you have lost the book listed below.
+                        You will be required to pay a fine covering the book's replacement cost plus an administrative fee.
+                    </div>
+                    <group string="Lost Book Details">
+                        <field name="book_id" readonly="1"/>
+                    </group>
+                    <group string="Fine Breakdown">
+                        <field name="book_price" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                        <field name="fine_amount" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                        <field name="total_payable" widget="monetary" options="{'currency_field': 'currency_id'}" readonly="1"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert">
+                        Please contact the librarian to arrange payment of
+                        <strong><field name="total_payable" nolabel="1" class="d-inline" readonly="1"/></strong>
+                        before this record is closed.
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_lost" type="object" string="I Confirm — Book is Lost" class="btn-danger"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

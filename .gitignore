@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Odoo runtime/local files
+*.log
+*.pid
+*.pot
+*.po~
+odoo.conf
+filestore/
+sessions/
+
+# macOS/editor
+.DS_Store
+.idea/
+.vscode/
